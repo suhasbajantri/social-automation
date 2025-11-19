@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>App</title>
+    <style>
+      html, body { margin:0; height:100%; }
+      .frame { position:fixed; inset:0; border:0; width:100%; height:100%; }
+      /* Optional fallback styling */
+      .blocked { display:none; padding:24px; font-family:system-ui, sans-serif; }
+      noscript { display:block; padding:24px; }
+    </style>
+  </head>
+  <body>
+    <iframe class="frame" src="https://social-weaver-ai.lovable.app/create" allow="clipboard-write; geolocation; camera; microphone"></iframe>
+    <div class="blocked" id="blocked">
+      The site could not be embedded. It may block iframes. Try opening it directly:
+      <a href="https://social-weaver-ai.lovable.app/create">Open original link</a>
+    </div>
+    <noscript>This page requires JavaScript to display the embedded site.</noscript>
+    <script>
+      // Detect basic frame busting
+      try {
+        if (window.top !== window.self) {
+          // In an iframe
+        }
+      } catch (e) {
+        document.getElementById('blocked').style.display = 'block';
+      }
+    </script>
+  </body>
+  </html>
